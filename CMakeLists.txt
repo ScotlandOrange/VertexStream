@@ -20,20 +20,11 @@ if(BUILD_TESTS)
     target_include_directories(test_span PRIVATE include)
     add_test(NAME SpanTests COMMAND test_span)
 
-    add_executable(test_datastream tests/test_DataStream.cpp)
-    target_link_libraries(test_datastream PRIVATE VertexStream GTest::gtest GTest::gtest_main)
-    target_include_directories(test_datastream PRIVATE include)
-    add_test(NAME DataStreamTests COMMAND test_datastream)
-
     add_executable(test_stridedspan tests/test_StridedSpan.cpp)
     target_link_libraries(test_stridedspan PRIVATE VertexStream GTest::gtest GTest::gtest_main)
     target_include_directories(test_stridedspan PRIVATE include)
     add_test(NAME StridedSpanTests COMMAND test_stridedspan)
 
-    add_executable(test_datatransfer tests/test_DataTransfer.cpp)
-    target_link_libraries(test_datatransfer PRIVATE VertexStream GTest::gtest GTest::gtest_main)
-    target_include_directories(test_datatransfer PRIVATE include)
-    add_test(NAME DataTransferTests COMMAND test_datatransfer)
 endif()
 
 # --- Benchmarks ---
@@ -47,7 +38,4 @@ if(BUILD_BENCHMARKS)
     # Benchmark needs C++17 for std::span comparison
     set_target_properties(bench_span PROPERTIES CXX_STANDARD 20)
 
-    add_executable(bench_datatransfer benchmarks/bench_datatransfer.cpp)
-    target_link_libraries(bench_datatransfer PRIVATE VertexStream benchmark::benchmark benchmark::benchmark_main)
-    target_include_directories(bench_datatransfer PRIVATE include)
 endif()
